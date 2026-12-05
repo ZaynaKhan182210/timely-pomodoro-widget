@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timely</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="widget">
+    <header class="widget-header" aria-label="Drag window">
+      <div class="brand"><span class="brand-mark">T</span><span>timely<span class="dot">.</span></span></div>
+      <span class="live-dot" aria-hidden="true"></span>
+    </header>
+
+    <p class="eyebrow">A LITTLE FOCUS goes a long way</p>
+
+    <section class="timer-card" aria-label="Pomodoro timer">
+      <div class="mode-row">
+        <div class="timer-mode">
+          <button class="mode active" data-kind="focus">FOCUS <small class="mode-time">25m</small></button>
+          <button class="mode" data-kind="break">BREAK <small class="mode-time">5m</small></button>
+        </div>
+        <button class="settings-button" id="settingsButton" aria-label="Customize timer lengths" title="Timer settings">⚙</button>
+      </div>
+
+      <div class="timer-wrap" aria-live="polite">
+        <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="96"></circle>
+          <circle class="ring-progress" cx="110" cy="110" r="96"></circle>
+        </svg>
+        <div class="timer-center">
+          <span class="timer-spark" aria-hidden="true">✦</span>
+          <span class="timer-value" id="timer">25:00</span>
+          <span class="timer-caption" id="timerCaption">READY WHEN YOU ARE</span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="start-button" id="startButton"><span aria-hidden="true">▶</span> Start focus</button>
+        <button class="reset-button" id="resetButton" aria-label="Reset timer">↺</button>
+      </div>
+      <div class="session-note"><span aria-hidden="true">♥</span> <b id="sessionCount">0</b> focus sessions today</div>
+    </section>
+
+    <dialog class="duration-dialog" id="durationDialog" aria-labelledby="settingsTitle">
+      <form id="durationForm">
+        <div class="dialog-heading">
+          <div><span class="section-kicker">MAKE IT YOURS</span><h2 id="settingsTitle">Timer lengths</h2></div>
+          <button type="button" class="dialog-close" id="closeSettings" aria-label="Close settings">×</button>
+        </div>
+        <label class="duration-field">Focus session <span><input id="focusMinutes" type="number" min="1" max="180" required> <small>min</small></span></label>
+        <label class="duration-field">Break <span><input id="breakMinutes" type="number" min="1" max="60" required> <small>min</small></span></label>
+        <p class="settings-hint">Changes apply to your next timer.</p>
+        <div class="dialog-actions">
+          <button type="button" class="cancel-button" id="cancelSettings">Cancel</button>
+          <button type="submit" class="save-button">Save times</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>✦ &nbsp; take a breath · stay a while &nbsp; ✦</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
